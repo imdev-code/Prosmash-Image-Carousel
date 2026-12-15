@@ -100,7 +100,7 @@
       "carousel": {
         "interval": 8000,
         "speed": 1200,
-        "type": "fade"
+        "type": "loop"
       },
       "display": {
         "showCaptions": false
