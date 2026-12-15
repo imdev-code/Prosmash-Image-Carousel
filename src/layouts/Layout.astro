@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  /** URL of the first slide, preloaded so it paints as early as possible. */
+  preloadImage?: string;
+}
+
+const { title = 'Image Carousel', preloadImage } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full w-full bg-neutral-950">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
+    <title>{title}</title>
+  </head>
+  <body class="m-0 h-full w-full overflow-hidden bg-neutral-950">
+    <slot />
+  </body>
+</html>

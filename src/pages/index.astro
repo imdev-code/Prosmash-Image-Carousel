@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ImageCarousel from '../components/ImageCarousel';
+import settings from '../config/settings.json';
+import { normalizeSettings } from '../lib/config';
+
+// Default site (top-level "images"). Only used here to preload the first slide
+// and set the title; the island reads settings.json itself.
+const { images, title } = normalizeSettings(settings);
+---
+
+<Layout title={title} preloadImage={images[0]?.src}>
+  <main id="app">
+    <ImageCarousel client:load />
+  </main>
+</Layout>

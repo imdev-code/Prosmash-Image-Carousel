@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Full-viewport, no-scroll page. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Avoid mobile browser toolbars cutting the page off. */
+@supports (height: 100dvh) {
+  #app {
+    height: 100dvh;
+  }
+}
+
+/* Splide structure: fill the container at every level. */
+#app .splide,
+#app .splide__track,
+#app .splide__list,
+#app .splide__slide {
+  width: 100%;
+  height: 100%;
+}
+
+#app .splide__slide img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Images that failed to load show the dark slide background instead of a broken icon. */
+#app .splide__slide img[data-failed] {
+  visibility: hidden;
+}
+
+/* Signage: no loading spinner flashing between slides. */
+#app .splide__spinner {
+  display: none;
+}
+
+/* Arrows and pagination (only rendered when enabled in settings.json),
+   sized with the viewport so they stay legible from 720p to 4K. */
+#app .splide__arrow {
+  width: clamp(2.5rem, 3vw, 4.5rem);
+  height: clamp(2.5rem, 3vw, 4.5rem);
+  background: rgb(0 0 0 / 0.5);
+  opacity: 0.9;
+}
+
+#app .splide__arrow:hover:not(:disabled) {
+  opacity: 1;
+}
+
+#app .splide__arrow svg {
+  width: 45%;
+  height: 45%;
+  fill: #fff;
+}
+
+#app .splide__arrow:focus-visible,
+#app .splide__pagination__page:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+#app .splide__pagination {
+  bottom: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+#app .splide__pagination__page {
+  width: clamp(8px, 0.7vw, 16px);
+  height: clamp(8px, 0.7vw, 16px);
+  margin: clamp(3px, 0.3vw, 7px);
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4);
+  opacity: 1;
+}
+
+#app .splide__pagination__page.is-active {
+  background: #fff;
+  transform: scale(1.35);
+}

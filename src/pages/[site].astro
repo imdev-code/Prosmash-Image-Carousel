@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import ImageCarousel from '../components/ImageCarousel';
+import settings from '../config/settings.json';
+import { listSiteIds, normalizeSettings } from '../lib/config';
+
+// One page per entry under "sites" in settings.json, served at /<id>/.
+export const getStaticPaths = (() =>
+  listSiteIds(settings).map((site) => ({ params: { site } }))) satisfies GetStaticPaths;
+
+const { site } = Astro.params;
+const { images, title } = normalizeSettings(settings, site);
+---
+
+<Layout title={title} preloadImage={images[0]?.src}>
+  <main id="app">
+    <ImageCarousel client:load siteId={site} />
+  </main>
+</Layout>
