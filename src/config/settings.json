@@ -34,57 +34,102 @@
   },
   "images": [
     {
-      "src": "/images/slide-1.jpg",
-      "alt": "First carousel image",
-      "caption": "First slide"
+      "src": "/images/free-intro-to-padel.png",
+      "alt": "Free Intro to Padel",
+      "caption": "Prosmash - Free Intro to Padel"
     },
     {
-      "src": "/images/slide-2.jpg",
-      "alt": "Second carousel image",
-      "caption": "Second slide"
+      "src": "/images/pro-shop-16x9.png",
+      "alt": "Prosmash Pro Shop",
+      "caption": "Prosmash Pro Shop"
     },
     {
-      "src": "/images/slide-3.jpg",
-      "alt": "Third carousel image",
-      "caption": "Third slide"
+      "src": "/images/bring-your-laptop-16x9-ver-a.png",
+      "alt": "Bring your Laptop",
+      "caption": "Bring your Laptop"
+    },
+    {
+      "src": "/images/coaching-rates-16x9-ver-a.png",
+      "alt": "Prosmash Coaching Rates",
+      "caption": "Prosmash Coaching Rates"
+    },
+    {
+      "src": "/images/full-package-16x9-alabang-ver-a.png",
+      "alt": "Prosmash Alabang Full Package",
+      "caption": "Prosmash Alabang Full Package"
+    },
+    {
+      "src": "/images/full-package-16x9-makati-ver-a.png",
+      "alt": "Prosmash Makati Full Package",
+      "caption": "Prosmash Makati Full Package"
     }
   ],
   "sites": {
-    "site-a": {
-      "title": "Site A",
+    "makati": {
+      "title": "Prosmash Makati",
       "images": [
         {
-          "src": "/images/site-a/slide-1.jpg",
-          "alt": "Site A first image",
-          "caption": "Site A - first slide"
+          "src": "/images/free-intro-to-padel.png",
+          "alt": "Free Intro to Padel",
+          "caption": "Prosmash - Free Intro to Padel"
         },
         {
-          "src": "/images/site-a/slide-2.jpg",
-          "alt": "Site A second image",
-          "caption": "Site A - second slide"
+          "src": "/images/pro-shop-16x9.png",
+          "alt": "Prosmash Pro Shop",
+          "caption": "Prosmash Pro Shop"
+        },
+        {
+          "src": "/images/bring-your-laptop-16x9-ver-a.png",
+          "alt": "Bring your Laptop",
+          "caption": "Bring your Laptop"
+        },
+        {
+          "src": "/images/coaching-rates-16x9-ver-a.png",
+          "alt": "Prosmash Coaching Rates",
+          "caption": "Prosmash Coaching Rates"
+        },
+        {
+          "src": "/images/makati/full-package-16x9-makati-ver-b.png",
+          "alt": "Prosmash Makati Full Package",
+          "caption": "Prosmash Makati Full Package"
         }
       ]
     },
-    "site-b": {
-      "title": "Site B",
+    "alabang": {
+      "title": "Prosmash Alabang",
       "carousel": {
         "interval": 8000,
         "speed": 1200,
         "type": "fade"
       },
       "display": {
-        "showCaptions": true
+        "showCaptions": false
       },
       "images": [
         {
-          "src": "/images/site-b/slide-1.jpg",
-          "alt": "Site B first image",
-          "caption": "Site B - first slide"
+          "src": "/images/free-intro-to-padel.png",
+          "alt": "Free Intro to Padel",
+          "caption": "Prosmash - Free Intro to Padel"
         },
         {
-          "src": "/images/site-b/slide-2.jpg",
-          "alt": "Site B second image",
-          "caption": "Site B - second slide"
+          "src": "/images/pro-shop-16x9.png",
+          "alt": "Prosmash Pro Shop",
+          "caption": "Prosmash Pro Shop"
+        },
+        {
+          "src": "/images/bring-your-laptop-16x9-ver-a.png",
+          "alt": "Bring your Laptop",
+          "caption": "Bring your Laptop"
+        },
+        {
+          "src": "/images/coaching-rates-16x9-ver-a.png",
+          "alt": "Prosmash Coaching Rates",
+          "caption": "Prosmash Coaching Rates"
+        },
+        {
+          "src": "/images/alabang/full-package-16x9-alabang-ver-b.png",
+          "alt": "Prosmash Alabang Full Package",
+          "caption": "Prosmash Alabang Full Package"
         }
       ]
     }
