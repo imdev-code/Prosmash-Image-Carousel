@@ -27,7 +27,7 @@
   "display": {
     "fullscreen": true,
     "aspectRatio": "16:9",
-    "imageFit": "cover",
+    "imageFit": "fill",
     "imagePosition": "center",
     "showCaptions": false,
     "showNavigation": false
