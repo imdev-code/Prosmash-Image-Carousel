@@ -27,7 +27,7 @@
   "display": {
     "fullscreen": true,
     "aspectRatio": "16:9",
-    "imageFit": "cover",
+    "imageFit": "fill",
     "imagePosition": "center",
     "showCaptions": false,
     "showNavigation": false
@@ -100,7 +100,7 @@
       "carousel": {
         "interval": 8000,
         "speed": 1200,
-        "type": "fade"
+        "type": "loop"
       },
       "display": {
         "showCaptions": false
