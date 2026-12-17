@@ -3,7 +3,8 @@
 A fullscreen, auto-playing image carousel for Prosmash digital signage. It is
 built with Astro, React, and SplideJS. Carousel content and settings are
 configured in [`src/config/settings.json`](src/config/settings.json); images are
-served from `public/images/`.
+served from `public/images/`, and videos can be local or hosted on YouTube or
+Vimeo using Plyr.
 
 ## Requirements and local development
 
@@ -73,6 +74,38 @@ screen (`imageFit: "fill"`) and hide navigation and captions.
 Use the top-level `images` array to change `/`. To change a location carousel,
 edit `sites.makati.images` or `sites.alabang.images`. Adding an image to one
 array does not automatically add it to the other arrays.
+
+## Adding video slides
+
+Add a video entry to the same `images` array used for slides. For a local video,
+put a browser-compatible file (MP4/H.264 recommended) in `public/video/` and
+use its public URL:
+
+```json
+{
+  "type": "video",
+  "src": "/video/club-intro.mp4",
+  "alt": "Introduction to the club"
+}
+```
+
+For hosted videos, set `src` to a YouTube or Vimeo URL instead, for example
+`"https://youtu.be/VIDEO_ID"` or `"https://vimeo.com/VIDEO_ID"`. Keep `type` set
+to `"video"` for all three sources. Add the entry to the default or site-specific
+array where it should appear; its position in that array determines its position
+in the carousel. You can also add a `caption` as with image slides.
+
+Plyr attempts to autoplay each active video with sound. The carousel timer
+pauses for the duration of a video and advances to the next slide when playback
+ends. A playback error is logged and advances to the next slide. If a carousel
+has videos and uses Splide's `loop` type, it uses rewind at the end instead, so
+video slides are not shown as uninitialized loop clones.
+
+Sound-on autoplay depends on the browser's autoplay policy. For unattended
+Chromium signage that must autoplay with sound, launch Chrome with
+`--autoplay-policy=no-user-gesture-required`; browsers that block it require a
+user interaction before audio playback. Plyr's controls remain available to
+start playback manually or mute the video.
 
 ## Adding a site
 
@@ -165,6 +198,7 @@ public/images/                    Carousel images
 src/config/settings.json          Site content and settings
 src/lib/config.ts                 Settings types, defaults, and validation
 src/components/ImageCarousel.tsx  React carousel island
+src/components/PlyrVideo.tsx      Plyr video player for carousel slides
 src/components/FullscreenControl.tsx
 src/lib/fullscreen.ts             Fullscreen API helper
 src/layouts/Layout.astro           Shared HTML shell and first-image preload

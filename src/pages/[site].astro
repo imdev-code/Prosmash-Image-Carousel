@@ -11,9 +11,10 @@ export const getStaticPaths = (() =>
 
 const { site } = Astro.params;
 const { images, title } = normalizeSettings(settings, site);
+const preloadImage = images[0]?.type === 'image' ? images[0].src : undefined;
 ---
 
-<Layout title={title} preloadImage={images[0]?.src}>
+<Layout title={title} preloadImage={preloadImage}>
   <main id="app">
     <ImageCarousel client:load siteId={site} />
   </main>
