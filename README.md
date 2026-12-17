@@ -1,145 +1,174 @@
-# Astro Image Carousel
+# Prosmash Image Carousel
 
-A fullscreen, auto-playing image carousel for digital signage and presentation
-displays, built with **Astro**, a **React island**, **Tailwind CSS v4** and
-**SplideJS**. Everything is controlled from one file: `src/config/settings.json`.
+A fullscreen, auto-playing image carousel for Prosmash digital signage. It is
+built with Astro, React, and SplideJS. Carousel content and settings are
+configured in [`src/config/settings.json`](src/config/settings.json); images are
+served from `public/images/`.
 
-## Requirements
+## Requirements and local development
 
 - Node.js 22.23.4 or newer
 - npm 9.6.5 or newer
 
-## Quick start
-
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev
 ```
 
-Production build:
+The development server is available at `http://localhost:4321`.
+
+Run the production checks and build with:
 
 ```bash
-npm run build     # type-checks, then writes static files to dist/
-npm run preview   # serve dist/ locally
+npm run build
+npm run preview
 ```
 
-`dist/` is plain static output; host it on any web server or open it from a kiosk
-machine's local server.
+`npm run build` runs `astro check` and generates the static site in `dist/`.
+`npm run preview` serves that build locally.
 
-## Changing the content and behaviour
+## Current sites
 
-Edit `src/config/settings.json` only. No component or page changes are needed.
+The root URL shows the default carousel. Each entry under `sites` generates
+another URL:
 
-| Section    | What it controls                                                                    |
-| ---------- | ----------------------------------------------------------------------------------- |
-| `carousel` | Passed straight to SplideJS. Any [Splide option](https://splidejs.com/guides/options/) works, including `breakpoints`. |
-| `display`  | Page-level presentation (below).                                                    |
-| `images`   | The slides: `src`, optional `alt`, optional `caption`.                              |
+| URL | Site |
+| --- | --- |
+| `/` | Default carousel |
+| `/makati/` | Prosmash Makati |
+| `/alabang/` | Prosmash Alabang |
 
-Options you leave out fall back to the defaults in `src/lib/config.ts`.
+The default carousel currently includes the free intro to padel, pro shop,
+bring-your-laptop, coaching rates, and both location package images. Makati and
+Alabang each use their own location-specific full-package image, along with
+shared promotional images. Alabang also overrides the carousel interval and
+speed; its captions are disabled. The current global display settings fill the
+screen (`imageFit: "fill"`) and hide navigation and captions.
 
-### `display` options
+## Updating images
 
-| Option           | Default   | Meaning                                                                                       |
-| ---------------- | --------- | --------------------------------------------------------------------------------------------- |
-| `fullscreen`     | `true`    | Offer browser fullscreen (see below).                                                         |
-| `aspectRatio`    | `"16:9"`  | Ratio used for the images' `width`/`height` attributes (reserves space, prevents layout shift). |
-| `imageFit`       | `"cover"` | `cover`, `contain`, `fill`, `none` or `scale-down`. Use `cover` to fill the screen without distortion. |
-| `imagePosition`  | `"center"`| Any CSS `object-position`, e.g. `"50% 20%"`.                                                  |
-| `showCaptions`   | `false`   | Show each image's `caption` over the bottom of the slide.                                     |
-| `showNavigation` | `true`    | Master switch for arrows and pagination. When `false` they are hidden even if `carousel.arrows` or `carousel.pagination` is `true`. |
+1. Add the image file to `public/images/`. Location-specific assets can go in
+   `public/images/makati/` or `public/images/alabang/`; folders are just for
+   organization.
+2. Add or update an entry in the appropriate `images` array in
+   `src/config/settings.json`:
 
-To show arrows or dots, set `display.showNavigation` to `true` **and**
-`carousel.arrows` / `carousel.pagination` to `true`.
+   ```json
+   {
+     "src": "/images/makati/new-promo.png",
+     "alt": "Short description of the image",
+     "caption": "Optional caption"
+   }
+   ```
 
-### Adding images
+   Use a root-relative URL beginning with `/images/`—do not include `public` in
+   the URL. The order of entries is the order in which the slides appear.
+   `alt` text is used as the image's accessible description. A `caption` is
+   shown only when `display.showCaptions` is enabled. The current display is
+   16:9 and uses `imageFit: "fill"`, so use 16:9 source images to avoid
+   stretching.
+3. Run `npm run dev` to check the relevant page, then run `npm run build` before
+   submitting the change.
 
-Put files in `public/images/` and reference them as `/images/your-file.jpg`.
-The three included `slide-*.jpg` files are 1920 × 1080 placeholders; replace them
-or point `images` at your own. For best quality on 4K screens use 3840 × 2160 source images.
+Use the top-level `images` array to change `/`. To change a location carousel,
+edit `sites.makati.images` or `sites.alabang.images`. Adding an image to one
+array does not automatically add it to the other arrays.
 
-Invalid entries (missing `src`, wrong types, bad option values) are skipped or
-replaced with defaults, and a warning is written to the browser console. If no
-valid images remain, the page shows a short message instead of an empty screen.
-An image that fails to load leaves a dark slide and the carousel keeps playing.
+## Adding a site
 
-## Multiple sites
-
-Each site has its own images and its own URL, so different screens can show
-different content from the same build. Add sites under `sites` in `settings.json`:
+Add a folder under `public/images/` if the new site's images should be kept
+separate, then add a site entry under `sites` in
+`src/config/settings.json`:
 
 ```json
 {
-  "carousel": { "interval": 5000 },
-  "display": { "showCaptions": false },
-  "images": [ { "src": "/images/slide-1.jpg" } ],
-
   "sites": {
-    "site-a": {
-      "title": "Site A",
-      "images": [ { "src": "/images/site-a/slide-1.jpg", "caption": "Welcome" } ]
-    },
-    "site-b": {
-      "carousel": { "interval": 8000, "type": "fade" },
-      "display": { "showCaptions": true },
-      "images": [ { "src": "/images/site-b/slide-1.jpg", "caption": "Today" } ]
+    "cebu": {
+      "title": "Prosmash Cebu",
+      "images": [
+        {
+          "src": "/images/cebu/welcome.png",
+          "alt": "Welcome to Prosmash Cebu"
+        }
+      ]
     }
   }
 }
 ```
 
-| URL         | Shows                                         |
-| ----------- | --------------------------------------------- |
-| `/`         | The default site: the top-level `images`      |
-| `/site-a/`  | `sites["site-a"].images`                      |
-| `/site-b/`  | `sites["site-b"].images`                      |
+This is an example of the `sites` section only; merge the `cebu` entry into the
+existing `sites` object rather than replacing the rest of the settings file.
+Use a unique site id made of letters, numbers, underscores, or hyphens; it
+becomes the URL path (`/cebu/`). IDs cannot be `images`, `_astro`, or `favicon`.
+Every site needs its own `images` array. Its optional `carousel` and `display`
+settings override the corresponding top-level settings; omitted options use
+the shared settings and defaults.
 
-- Top-level `carousel` and `display` are shared defaults. A site's own `carousel`
-  or `display` overrides them option by option (a site's `breakpoints` replaces the shared one).
-- A site id becomes the URL, so use letters, numbers, `-` or `_` (not `images`, `_astro` or `favicon`).
-- Put each site's files in its own folder, e.g. `public/images/site-a/`.
-- Adding or removing a site needs a rebuild (`npm run build`) because each site is
-  generated as its own page. In `npm run dev` it updates on save.
-- Open the matching URL on each screen, e.g. `chrome --kiosk http://host/site-a/`.
-- To use only sites, leave the top-level `images` empty; `/` will then show a
-  short "no images" message.
+Site pages are generated at build time, so adding or removing a site requires
+another build and deployment. In local development, the new route is available
+after Astro reloads the settings.
 
-## Fullscreen
+## Settings
 
-Browsers only allow fullscreen after a user gesture, so it can't start by itself
-at page load. With `display.fullscreen: true`:
+The top-level `carousel` section is passed to SplideJS. It currently loops
+through slides, autoplays every 5 seconds, and has arrows, pagination, and drag
+disabled. See the [Splide options reference](https://splidejs.com/guides/options/)
+for other carousel options.
 
-- The **first click or tap anywhere** enters fullscreen.
-- A small button in the bottom-right corner also enters fullscreen. It fades out
-  after a few seconds of inactivity, reappears on mouse movement or keyboard
-  focus, and disappears while fullscreen is active.
-- Pressing **F** toggles fullscreen.
-- If the user exits (for example with Esc), the button returns so fullscreen can be re-entered.
+The top-level `display` section controls presentation:
 
-If fullscreen is unsupported or blocked, the carousel still plays normally.
-For unattended signage, launching the browser in kiosk mode (for example
-`chrome --kiosk http://localhost:4321`) avoids the gesture requirement entirely.
+| Option | Current value | Purpose |
+| --- | --- | --- |
+| `fullscreen` | `true` | Enables the fullscreen button and keyboard/touch controls. |
+| `aspectRatio` | `"16:9"` | Sets image dimensions to reserve space and prevent layout shifts. |
+| `imageFit` | `"fill"` | CSS `object-fit` behavior: `cover`, `contain`, `fill`, `none`, or `scale-down`. |
+| `imagePosition` | `"center"` | CSS image position, for example `"50% 20%"`. |
+| `showCaptions` | `false` | Displays slide captions when enabled. |
+| `showNavigation` | `false` | Master switch for arrows and pagination. |
+
+Omitted settings use defaults from `src/lib/config.ts`. That file also validates
+settings and reports invalid values in the browser console.
+
+## Deployment (GitHub and Vercel)
+
+The production site is deployed by Vercel from this GitHub repository. Normal
+content updates do not need a separate hosting upload:
+
+1. Make and test the change locally. Confirm `npm run build` succeeds.
+2. Commit the changes and push a branch to GitHub; open a pull request if that
+   is the team's review process.
+3. Vercel can create a Preview Deployment for a pushed branch or pull request,
+   depending on project settings. Check the preview, including `/`, `/makati/`,
+   and `/alabang/` (and any newly added site route).
+4. Merge or push to the repository's configured **Production Branch**. Vercel
+   builds and deploys that revision to the production domain.
+
+For a Vercel project not yet connected, import this GitHub repository in Vercel
+and use the Astro framework preset. The build command is `npm run build` and
+the output directory is `dist` (Astro's default). Use a Node.js version
+compatible with the project dependencies. No environment variables are
+currently required. If Vercel's Git integration or deployment settings change,
+check the project's Settings before deploying.
+
+## Fullscreen behavior
+
+Browsers require a user gesture before entering fullscreen. When fullscreen is
+enabled, the first click or tap enters fullscreen; the bottom-right control and
+the **F** key can also toggle it. The control fades when idle and reappears on
+mouse movement or keyboard focus. For unattended screens, browser kiosk mode
+can avoid the initial gesture requirement.
 
 ## Project layout
 
 ```text
-public/images/            slide images (placeholders included, one folder per site)
-src/config/settings.json  the single source of truth
-src/lib/config.ts         types, defaults and validation for settings.json
-src/lib/fullscreen.ts     Fullscreen API hook (with webkit fallback)
-src/components/ImageCarousel.tsx     React island wrapping SplideJS
-src/components/FullscreenControl.tsx fullscreen button and shortcuts
-src/layouts/Layout.astro  bare HTML shell, preloads the first slide
-src/pages/index.astro     default site page; hydrates the island with client:load
-src/pages/[site].astro    one page per entry in settings.json "sites"
-src/styles/global.css     Tailwind import plus full-viewport and Splide rules
+public/images/                    Carousel images
+src/config/settings.json          Site content and settings
+src/lib/config.ts                 Settings types, defaults, and validation
+src/components/ImageCarousel.tsx  React carousel island
+src/components/FullscreenControl.tsx
+src/lib/fullscreen.ts             Fullscreen API helper
+src/layouts/Layout.astro           Shared HTML shell and first-image preload
+src/pages/index.astro             Default page (/)
+src/pages/[site].astro            Generated site pages (/<site>/)
+src/styles/global.css             Global and Splide styles
 ```
-
-## Notes
-
-- Image paths such as `/images/slide-1.jpg` are root-relative. If you host the site
-  in a subfolder, set `base` in `astro.config.mjs` and prefix the paths in `settings.json`.
-- `src/env.d.ts` contains a small type declaration for `@splidejs/react-splide`,
-  whose bundled types can't be resolved through its package `exports` map.
-- The first image loads eagerly with high priority and is preloaded in `<head>`;
-  the others use Splide's `lazyLoad` (or native lazy loading if `lazyLoad` is `false`).
