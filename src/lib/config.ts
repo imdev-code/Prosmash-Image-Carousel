@@ -5,10 +5,25 @@ import type { Options } from '@splidejs/splide';
 /* ------------------------------------------------------------------ */
 
 export interface CarouselImage {
+  type: 'image';
   src: string;
   alt: string;
   caption?: string;
 }
+
+export type VideoSource =
+  | { provider: 'html5'; src: string }
+  | { provider: 'youtube' | 'vimeo'; id: string };
+
+export interface CarouselVideo {
+  type: 'video';
+  src: string;
+  source: VideoSource;
+  alt: string;
+  caption?: string;
+}
+
+export type CarouselSlide = CarouselImage | CarouselVideo;
 
 export type ImageFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 
@@ -31,7 +46,7 @@ export interface ResolvedSettings {
   display: DisplaySettings;
   /** Width/height attributes derived from display.aspectRatio. */
   imageSize: { width: number; height: number };
-  images: CarouselImage[];
+  images: CarouselSlide[];
   /** Optional page title for the site. */
   title?: string;
   /** Human-readable notes about anything invalid that was ignored. */
@@ -186,25 +201,76 @@ function resolveCarousel(input: unknown, display: DisplaySettings, warnings: str
   return merged;
 }
 
-function resolveImages(input: unknown, warnings: string[]): CarouselImage[] {
+function parseVideoSource(src: string): VideoSource | null {
+  if (src.startsWith('/video/')) {
+    return { provider: 'html5', src };
+  }
+
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    return null;
+  }
+
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+
+  const hostname = url.hostname.toLowerCase().replace(/^www\./, '');
+  if (hostname === 'youtu.be') {
+    const id = url.pathname.split('/').filter(Boolean)[0];
+    return id && /^[\w-]+$/.test(id) ? { provider: 'youtube', id } : null;
+  }
+
+  if (['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(hostname)) {
+    const pathMatch = /^\/(?:embed|shorts|live)\/([\w-]+)/.exec(url.pathname);
+    const id = url.searchParams.get('v') ?? pathMatch?.[1];
+    return id && /^[\w-]+$/.test(id) ? { provider: 'youtube', id } : null;
+  }
+
+  if (hostname === 'vimeo.com' || hostname === 'player.vimeo.com') {
+    const id = url.pathname.split('/').filter(Boolean).find((part) => /^\d+$/.test(part));
+    return id ? { provider: 'vimeo', id } : null;
+  }
+
+  return null;
+}
+
+function resolveImages(input: unknown, warnings: string[]): CarouselSlide[] {
   if (!Array.isArray(input)) {
     warnings.push('"images" must be an array; no slides to show.');
     return [];
   }
 
-  const images: CarouselImage[] = [];
+  const images: CarouselSlide[] = [];
   input.forEach((entry, index) => {
     const item = typeof entry === 'string' ? { src: entry } : entry;
     if (!isRecord(item) || !isNonEmptyString(item.src)) {
       warnings.push(`images[${index}] has no valid "src" and was skipped.`);
       return;
     }
+
+    const src = item.src.trim();
     const caption = isNonEmptyString(item.caption) ? item.caption.trim() : undefined;
-    images.push({
-      src: item.src.trim(),
-      alt: typeof item.alt === 'string' ? item.alt : caption ?? `Slide ${index + 1}`,
-      caption,
-    });
+    const alt = typeof item.alt === 'string' ? item.alt : caption ?? `Slide ${index + 1}`;
+
+    if (item.type === 'video') {
+      const source = parseVideoSource(src);
+      if (!source) {
+        warnings.push(
+          `images[${index}] has an unsupported video src; use a /video/ path or a YouTube/Vimeo URL.`,
+        );
+        return;
+      }
+      images.push({ type: 'video', src, source, alt, caption });
+      return;
+    }
+
+    if (item.type !== undefined && item.type !== 'image') {
+      warnings.push(`images[${index}].type must be "image" or "video"; the slide was skipped.`);
+      return;
+    }
+
+    images.push({ type: 'image', src, alt, caption });
   });
   return images;
 }
