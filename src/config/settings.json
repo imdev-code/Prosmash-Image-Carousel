@@ -2,7 +2,7 @@
   "carousel": {
     "type": "loop",
     "autoplay": true,
-    "interval": 5000,
+    "interval": 15000,
     "speed": 800,
     "pauseOnHover": false,
     "pauseOnFocus": false,
@@ -98,7 +98,6 @@
     "alabang": {
       "title": "Prosmash Alabang",
       "carousel": {
-        "interval": 8000,
         "speed": 1200,
         "type": "loop"
       },
