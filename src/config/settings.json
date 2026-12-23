@@ -34,6 +34,11 @@
   },
   "images": [
     {
+      "src": "/images/padel-interclub-tryouts-16x9-ver-a.png",
+      "alt": "Padel Interclub Tryouts",
+      "caption": "Prosmash - Padel Interclub Tryouts"
+    },
+    {
       "src": "/images/free-intro-to-padel.png",
       "alt": "Free Intro to Padel",
       "caption": "Prosmash - Free Intro to Padel"
@@ -42,16 +47,6 @@
       "src": "/images/pro-shop-16x9.png",
       "alt": "Prosmash Pro Shop",
       "caption": "Prosmash Pro Shop"
-    },
-    {
-      "src": "/images/bring-your-laptop-16x9-ver-a.png",
-      "alt": "Bring your Laptop",
-      "caption": "Bring your Laptop"
-    },
-    {
-      "src": "/images/coaching-rates-16x9-ver-a.png",
-      "alt": "Prosmash Coaching Rates",
-      "caption": "Prosmash Coaching Rates"
     },
     {
       "src": "/images/full-package-16x9-alabang-ver-a.png",
@@ -69,6 +64,11 @@
       "title": "Prosmash Makati",
       "images": [
         {
+          "src": "/images/padel-interclub-tryouts-16x9-ver-b.png",
+          "alt": "Padel Interclub Tryouts",
+          "caption": "Prosmash Makati - Padel Interclub Tryouts"
+        },
+        {
           "src": "/images/free-intro-to-padel.png",
           "alt": "Free Intro to Padel",
           "caption": "Prosmash - Free Intro to Padel"
@@ -77,16 +77,6 @@
           "src": "/images/pro-shop-16x9.png",
           "alt": "Prosmash Pro Shop",
           "caption": "Prosmash Pro Shop"
-        },
-        {
-          "src": "/images/bring-your-laptop-16x9-ver-a.png",
-          "alt": "Bring your Laptop",
-          "caption": "Bring your Laptop"
-        },
-        {
-          "src": "/images/coaching-rates-16x9-ver-a.png",
-          "alt": "Prosmash Coaching Rates",
-          "caption": "Prosmash Coaching Rates"
         },
         {
           "src": "/images/makati/full-package-16x9-makati-ver-b.png",
@@ -106,6 +96,11 @@
       },
       "images": [
         {
+          "src": "/images/padel-interclub-tryouts-16x9-ver-c.png",
+          "alt": "Prosmash Alabang Classico",
+          "caption": "Prosmash Alabang Classico"
+        },
+        {
           "src": "/images/free-intro-to-padel.png",
           "alt": "Free Intro to Padel",
           "caption": "Prosmash - Free Intro to Padel"
@@ -114,16 +109,6 @@
           "src": "/images/pro-shop-16x9.png",
           "alt": "Prosmash Pro Shop",
           "caption": "Prosmash Pro Shop"
-        },
-        {
-          "src": "/images/bring-your-laptop-16x9-ver-a.png",
-          "alt": "Bring your Laptop",
-          "caption": "Bring your Laptop"
-        },
-        {
-          "src": "/images/coaching-rates-16x9-ver-a.png",
-          "alt": "Prosmash Coaching Rates",
-          "caption": "Prosmash Coaching Rates"
         },
         {
           "src": "/images/alabang/full-package-16x9-alabang-ver-b.png",
